@@ -29,7 +29,7 @@
 
 ## 1. Introdução
 
-Meu nome é **Jayson Pinheiro** e sou iniciante na área de Segurança da Informação. Sempre tive interesse pelo universo da tecnologia e, principalmente, pela Cibersegurança. Atualmente, estou dando meus primeiros passos nessa jornada, buscando conhecimento, desenvolvendo habilidades e colocando em prática aquilo que venho aprendendo.
+Sou iniciante na área de Segurança da Informação. Sempre tive interesse pelo universo da tecnologia e, principalmente, pela Cibersegurança. Atualmente, estou dando meus primeiros passos nessa jornada, buscando conhecimento, desenvolvendo habilidades e colocando em prática aquilo que venho aprendendo.
 
 Este README documenta um laboratório prático de **Pentest (Teste de Invasão)**, desenvolvido como parte dos estudos do curso de Cibersegurança promovido pela **DIO em parceria com o Santander**.
 
@@ -74,15 +74,15 @@ Credenciais padrão frequentemente utilizadas nas imagens de laboratório:
 > [!WARNING]
 > Essas credenciais são conhecidas e não devem ser mantidas em sistemas reais. Utilize-as apenas no laboratório e altere credenciais padrão em qualquer ambiente de produção.
 
-#### Evidência — Máquinas virtuais em execução no VirtualBox
+#### — Máquinas virtuais em execução no VirtualBox
 
 ![Máquinas virtuais em execução no VirtualBox](images/01-virtualbox-manager.png)
 
-#### Evidência — Área de trabalho do Kali Linux
+#### — Área de trabalho do Kali Linux
 
 ![Área de trabalho do Kali Linux](images/02-kali-desktop.png)
 
-#### Evidência — Tela de inicialização do Metasploitable
+#### — Tela de inicialização do Metasploitable
 
 ![Tela de inicialização do Metasploitable](images/03-metasploitable-boot.png)
 
@@ -99,16 +99,15 @@ No VirtualBox:
 
 Para este tipo de laboratório, prefira:
 
-- **Rede interna (Internal Network):** permite a comunicação entre máquinas virtuais conectadas à mesma rede interna.
 - **Adaptador somente para hospedeiro (Host-Only):** permite a comunicação entre o computador hospedeiro e as máquinas virtuais, conforme a configuração.
 
 O modo **Bridge (Placa em Modo Bridge)** conecta a máquina virtual diretamente à rede física e pode expor o Metasploitable a outros dispositivos. Por isso, não é recomendado para este laboratório.
 
-#### Evidência — Configuração do adaptador de rede (Host-Only)
+#### — Configuração do adaptador de rede (Host-Only)
 
 ![Configuração do adaptador de rede Host-Only](images/04-rede-config-geral.png)
 
-#### Evidência — Detalhe da configuração de rede
+#### — Detalhe da configuração de rede
 
 ![Detalhe da configuração de rede](images/05-rede-config-detalhe.png)
 
@@ -121,7 +120,7 @@ Com as máquinas inicializadas, é necessário identificar os endereços IP util
 No terminal do Kali Linux, execute:
 
 ```bash
-ip a
+ifconfig
 ```
 
 Também é possível utilizar:
@@ -132,7 +131,7 @@ ip addr
 
 Procure a informação `inet` na interface de rede ativa. Desconsidere o endereço de loopback `127.0.0.1`.
 
-#### Evidência — Saída do comando ifconfig no Kali Linux
+#### — Saída do comando ifconfig no Kali Linux
 
 ![Saída do comando ifconfig no Kali Linux](images/06-ifconfig-kali.png)
 
@@ -152,7 +151,7 @@ ip a
 
 Anote o endereço IP apresentado.
 
-#### Evidência — Saída do comando ifconfig no Metasploitable
+#### — Saída do comando ifconfig no Metasploitable
 
 ![Saída do comando ifconfig no Metasploitable](images/07-ifconfig-metasploitable.png)
 
@@ -168,7 +167,7 @@ Substitua `IP_DA_MAQUINA_DESTINO` pelo endereço real identificado no laboratór
 
 O parâmetro `-c 3` envia três pacotes. Se houver respostas, existe conectividade IP entre as máquinas. A ausência de resposta não significa necessariamente que o dispositivo esteja desligado, pois o tráfego ICMP pode estar bloqueado.
 
-#### Evidência — Teste de conectividade com ping
+#### — Teste de conectividade com ping
 
 ![Teste de conectividade com ping](images/08-ping-teste.png)
 
@@ -199,7 +198,7 @@ Significado dos parâmetros:
 
 Em ambientes mais sensíveis, utilize uma temporização mais moderada.
 
-#### Evidência — Resultado da varredura com Nmap
+#### — Resultado da varredura com Nmap
 
 ![Resultado da varredura com Nmap](images/09-nmap-scan.png)
 
@@ -287,11 +286,11 @@ O parâmetro `-d` realiza a descompactação e `-k` mantém o arquivo compactado
 
 Após o procedimento, o arquivo `rockyou.txt` estará disponível para uso em atividades autorizadas.
 
-#### Evidência — Listagem dos arquivos em /usr/share/wordlists
+#### — Listagem dos arquivos em /usr/share/wordlists
 
 ![Listagem dos arquivos em /usr/share/wordlists](images/10-wordlists-listagem.png)
 
-#### Evidência — Conteúdo da wordlist RockYou
+#### — Conteúdo da wordlist RockYou
 
 ![Conteúdo da wordlist RockYou](images/11-rockyou-conteudo.png)
 
@@ -324,7 +323,7 @@ O teste deve permanecer restrito ao laboratório autorizado. A execução de ten
 
 Registre a execução realizada no ambiente de laboratório e inclua uma captura de tela que demonstre o resultado, ocultando senhas e outros dados sensíveis antes de compartilhar o documento.
 
-#### Evidência — Execução do comando Medusa
+#### — Execução do comando Medusa
 
 ![Execução do comando Medusa](images/12-medusa-execucao.png)
 
@@ -341,15 +340,15 @@ Esse resultado demonstra, na prática, como credenciais frágeis podem represent
 
 **Evidências do laboratório:**
 
-#### Evidência 1 — Log do Medusa com a primeira credencial identificada
+#### 1 — Log do Medusa com a primeira credencial identificada
 
 ![Log do Medusa com a primeira credencial identificada](images/13-medusa-resultado-1.png)
 
-#### Evidência 2 — Log do Medusa com as credenciais adicionais identificadas
+#### 2 — Log do Medusa com as credenciais adicionais identificadas
 
 ![Log do Medusa com as credenciais adicionais identificadas](images/14-medusa-resultado-2.png)
 
-#### Evidência 3 — Verificação manual das credenciais via FTP
+#### 3 — Verificação manual das credenciais via FTP
 
 ![Verificação manual das credenciais via FTP](images/15-ftp-verificacao-manual.png)
 
@@ -392,6 +391,5 @@ A todos que acompanharam este relatório até aqui, meu muito obrigado!
 
 **Autor:** Jayson Pinheiro  
 **Projeto:** Laboratório de Pentest — Simulação de teste de força bruta FTP  
-**Instituição:** DIO em parceria com Santander
 
 *Este documento possui finalidade exclusivamente educacional. Todas as atividades descritas devem ser realizadas em ambientes controlados e devidamente autorizados.*
