@@ -1,4 +1,4 @@
-# Relatório de Pentest: Simulação de Teste de Força Bruta no Serviço FTP com MEDUSA
+# Relatório de Pentest : Simulação de Teste de Força Bruta no Serviço FTP com MEDUSA
 
 **Curso:** Cibersegurança — DIO em parceria com Santander  
 **Autor:** Jayson Pinheiro  
