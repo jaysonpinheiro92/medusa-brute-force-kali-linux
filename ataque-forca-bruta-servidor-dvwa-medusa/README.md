@@ -1,12 +1,5 @@
 # Ataque de Força Bruta Aplicado a Servidor HTTP — DVWA
 
-```bash
-medusa -h 192.168.56.101 -U user.txt -P pass.txt -M http \
-  -m PAGE:'/dvwa/login.php' \
-  -m FORM:'username=^USER^&password=^PASS^&Login=Login' \
-  'FAIL=login failed' -t 6
-```
-
 ## 1. Levantamento inicial de informações
 
 Antes de iniciar qualquer Pentest, precisamos reunir algumas informações essenciais que nos permitirão avançar com segurança no projeto. Verifique se você já possui:
