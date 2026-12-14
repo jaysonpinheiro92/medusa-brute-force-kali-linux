@@ -95,3 +95,21 @@ medusa -h 192.168.56.101 -U user.txt -P pass.txt -M http \
 Ao final, o Medusa exibirá as informações da busca, indicando se conseguiu localizar uma combinação válida de usuário e senha.
 
 ![Resultado do Medusa com as credenciais encontradas](images/resultado-mudesa-com-as-credencias5.png)
+
+## 9. Validando a credencial encontrada
+
+Com a combinação de usuário e senha localizada pelo Medusa (`admin` / `password`), voltamos à página de login do DVWA e preenchemos os campos manualmente para confirmar que o acesso realmente funciona.
+
+![Credenciais encontradas preenchidas no formulário de login](images/login-credenciais-preenchidas.png)
+
+## 10. Acesso concedido
+
+Ao clicar em **Login**, o acesso é concedido com sucesso, confirmando que a credencial `admin` / `password` é válida. A própria aplicação confirma a autenticação exibindo a mensagem **"You have logged in as 'admin'"**.
+
+![Login bem-sucedido como admin no DVWA](images/login-sucesso-admin.png)
+
+## Conclusão
+
+Este laboratório demonstrou, na prática, como um ataque de força bruta pode comprometer um formulário de autenticação web quando não há proteções como limitação de tentativas (rate limiting), bloqueio de conta após múltiplas falhas ou uso de CAPTCHA. Utilizando o Medusa em conjunto com listas de usuários e senhas, foi possível identificar a credencial válida `admin` / `password` em poucos segundos, evidenciando o risco real que senhas fracas e previsíveis representam para qualquer aplicação exposta.
+
+Do ponto de vista defensivo, esse tipo de teste reforça a importância de medidas básicas de segurança, como políticas de senha forte, autenticação multifator, bloqueio temporário de contas após tentativas sucessivas e monitoramento de logs de acesso. Reproduzir esse ataque em um ambiente controlado como o DVWA permite entender o comportamento de um invasor sem gerar riscos reais, servindo como base sólida para quem está iniciando na área de Pentest e Segurança da Informação.
